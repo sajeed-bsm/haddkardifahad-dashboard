@@ -282,6 +282,8 @@ def main():
     for sid, fl in reversed(list(streams_flat.items())):
         if sid in existing_stream_ids:
             continue
+        if fl.get('live_status') == 'is_upcoming':
+            continue
         fu = streams_full.get(sid, {})
         code = f's{next_idx}'
         next_idx += 1
