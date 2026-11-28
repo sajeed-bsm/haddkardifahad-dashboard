@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Refresh data.json from @HaddKardiFahad on YouTube using yt-dlp.
-Fetches live views, likes, comment counts, and recent comments for streams & shorts,
-auto-maps newly uploaded Shorts to queued local clips, and records hourly history.
-Never zeroes out existing likes/comments if a single video extraction fails.
+Refresh data.json from @HaddKardiFahad on YouTube.
+Uses yt-dlp --flat-playlist to discover streams/shorts, then enriches views, likes,
+comment counts, and recent comments via:
+  1) Official YouTube Data API v3 if YOUTUBE_API_KEY is set (recommended for GitHub Actions)
+  2) yt-dlp direct video + comment extraction (works reliably on non-datacenter IPs)
+Never zeroes out existing likes/comments if a single video fetch fails.
 """
 import json
 import os
@@ -11,6 +13,9 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,11 +48,94 @@ def fetch_flat(tab_url):
         return {}
 
 
+def yt_api_get(endpoint, params, api_key):
+    qs = urllib.parse.urlencode({**params, 'key': api_key})
+    url = f'https://www.googleapis.com/youtube/v3/{endpoint}?{qs}'
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            return json.loads(resp.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode('utf-8', errors='replace')[:300]
+        print(f'YouTube API {endpoint} HTTP {e.code}: {body}', file=sys.stderr)
+        return {}
+    except Exception as e:
+        print(f'YouTube API {endpoint} error: {e}', file=sys.stderr)
+        return {}
+
+
+def parse_iso_duration(iso_dur):
+    m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', iso_dur or '')
+    if not m:
+        return None
+    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
+
+
+def fetch_via_youtube_api(video_ids, channel_id, api_key):
+    items = {}
+    subs = None
+    if channel_id:
+        ch = yt_api_get('channels', {'part': 'statistics', 'id': channel_id}, api_key)
+        for it in ch.get('items', []):
+            sc = it.get('statistics', {}).get('subscriberCount')
+            if sc is not None:
+                subs = int(sc)
+
+    for i in range(0, len(video_ids), 50):
+        batch = video_ids[i:i + 50]
+        res = yt_api_get('videos', {'part': 'snippet,statistics,contentDetails', 'id': ','.join(batch)}, api_key)
+        for it in res.get('items', []):
+            vid = it['id']
+            sn = it.get('snippet', {})
+            st = it.get('statistics', {})
+            cd = it.get('contentDetails', {})
+            pub = (sn.get('publishedAt') or '')[:10].replace('-', '')
+            cc = int(st['commentCount']) if 'commentCount' in st else 0
+            comments = []
+            if cc > 0:
+                ct = yt_api_get('commentThreads', {
+                    'part': 'snippet,replies',
+                    'videoId': vid,
+                    'maxResults': 15,
+                    'order': 'time',
+                }, api_key)
+                for th in ct.get('items', []):
+                    top = th.get('snippet', {}).get('topLevelComment', {}).get('snippet', {})
+                    if top.get('textOriginal'):
+                        comments.append({
+                            'author': top.get('authorDisplayName') or 'Viewer',
+                            'text': top.get('textOriginal', '').strip(),
+                            'likes': top.get('likeCount') or 0,
+                            '_time_text': (top.get('publishedAt') or '')[:10],
+                            'is_pinned': False,
+                        })
+                    for rep in (th.get('replies', {}).get('comments') or []):
+                        rs = rep.get('snippet', {})
+                        if rs.get('textOriginal'):
+                            comments.append({
+                                'author': rs.get('authorDisplayName') or 'Viewer',
+                                'text': rs.get('textOriginal', '').strip(),
+                                'likes': rs.get('likeCount') or 0,
+                                '_time_text': (rs.get('publishedAt') or '')[:10],
+                                'is_pinned': False,
+                            })
+            items[vid] = {
+                'id': vid,
+                'title': sn.get('title'),
+                'upload_date': pub,
+                'duration': parse_iso_duration(cd.get('duration')),
+                'view_count': int(st['viewCount']) if 'viewCount' in st else None,
+                'like_count': int(st['likeCount']) if 'likeCount' in st else None,
+                'comment_count': cc,
+                'comments': comments,
+            }
+    return items, subs
+
+
 def fetch_full_with_comments(target_urls):
     if not target_urls:
         return {}
     urls = target_urls if isinstance(target_urls, list) else [target_urls]
-    out, err, rc = run_yt_dlp([
+    out, err, _ = run_yt_dlp([
         '-i',
         '--skip-download',
         '--write-comments',
@@ -87,8 +175,8 @@ def clean_comments(raw_comments, limit=12):
         out.append({
             'author': c.get('author') or 'Viewer',
             'text': text,
-            'likes': c.get('like_count') or 0,
-            'time_text': c.get('_time_text') or '',
+            'likes': c.get('like_count') if c.get('like_count') is not None else (c.get('likes') or 0),
+            'time_text': c.get('_time_text') or c.get('time_text') or '',
             'is_pinned': bool(c.get('is_pinned')),
         })
     return out
@@ -138,16 +226,26 @@ def main():
     streams_flat = {e['id']: e for e in (streams_flat_doc.get('entries') or []) if e.get('id')}
     shorts_flat = {e['id']: e for e in (shorts_flat_doc.get('entries') or []) if e.get('id')}
 
-    # Fetch full details + comments directly by video URLs (more reliable than tab expansion)
-    stream_urls = [f'https://www.youtube.com/watch?v={sid}' for sid in streams_flat.keys()]
-    short_urls = [f'https://www.youtube.com/shorts/{yid}' for yid in shorts_flat.keys()]
+    api_key = os.environ.get('YOUTUBE_API_KEY', '').strip()
+    channel_id = streams_flat_doc.get('channel_id') or shorts_flat_doc.get('channel_id')
+    api_subs = None
 
-    streams_full = fetch_full_with_comments(stream_urls)
-    shorts_full = fetch_full_with_comments(short_urls)
-    print(f'Fetched flat: {len(streams_flat)} streams, {len(shorts_flat)} shorts | full: {len(streams_full)} streams, {len(shorts_full)} shorts')
+    if api_key:
+        all_ids = list(streams_flat.keys()) + list(shorts_flat.keys())
+        api_items, api_subs = fetch_via_youtube_api(all_ids, channel_id, api_key)
+        streams_full = {k: api_items[k] for k in streams_flat.keys() if k in api_items}
+        shorts_full = {k: api_items[k] for k in shorts_flat.keys() if k in api_items}
+        print(f'YouTube API fetched: {len(streams_full)} streams, {len(shorts_full)} shorts')
+    else:
+        stream_urls = [f'https://www.youtube.com/watch?v={sid}' for sid in streams_flat.keys()]
+        short_urls = [f'https://www.youtube.com/shorts/{yid}' for yid in shorts_flat.keys()]
+        streams_full = fetch_full_with_comments(stream_urls)
+        shorts_full = fetch_full_with_comments(short_urls)
+        print(f'yt-dlp fetched flat: {len(streams_flat)}/{len(shorts_flat)} | full: {len(streams_full)}/{len(shorts_full)}')
 
     sub_count = (
-        streams_flat_doc.get('channel_follower_count')
+        api_subs
+        or streams_flat_doc.get('channel_follower_count')
         or shorts_flat_doc.get('channel_follower_count')
         or next((d.get('channel_follower_count') for d in shorts_full.values() if d.get('channel_follower_count')), None)
         or data['channel'].get('subscribers')

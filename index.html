@@ -331,13 +331,25 @@
           <h1>
             <span id="channel-name">HaddKardiFahad</span>
             <span class="pill" id="channel-subs">58 subscribers</span>
-            <span class="pill green" id="sync-badge">Auto-sync 1h</span>
+            <span class="pill green" id="sync-badge" title="Scheduled automatically every hour">Auto-refresh: 1h</span>
           </h1>
           <div class="subline">
             <a id="channel-link" href="https://www.youtube.com/@HaddKardiFahad" target="_blank" rel="noopener">@HaddKardiFahad</a>
             <span>·</span>
             <span id="snapshot-date"></span>
-            <button class="btn btn-sm" id="manual-refresh-btn" title="Check data.json for latest hourly refresh">↻ Sync</button>
+            <button class="btn btn-sm btn-accent" id="manual-refresh-btn" title="Refresh Now (instant fetch)">↻ Refresh Now</button>
+            <button class="btn btn-sm" id="live-trigger-btn" title="Configure 1-click live GitHub Action trigger">⚡ Live Sync</button>
+          </div>
+          <div id="refresh-drawer" style="display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(11,14,23,0.75);border:1px solid var(--border-bright);font-size:12px;color:var(--text-muted);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="refresh-status-msg"><strong>Auto-refresh (1h):</strong> GitHub Actions updates <code>data.json</code> every hour on the hour. <strong>Refresh Now</strong> pulls the latest snapshot immediately or triggers a fresh YouTube scrape.</span>
+              <a href="https://github.com/sajeed-bsm/haddkardifahad-dashboard/actions/workflows/refresh-yt.yml" target="_blank" rel="noopener" class="pill cyan">Run on GitHub ↗</a>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+              <input id="gh-token-input" type="password" placeholder="Optional GitHub PAT (actions:write) for 1-click live scrape from browser" style="flex:1;min-width:200px;background:var(--bg);color:var(--text);border:1px solid var(--border-bright);border-radius:6px;padding:6px 10px;font-size:12px;">
+              <button class="btn btn-sm" id="save-gh-token-btn">Save Token</button>
+              <button class="btn btn-sm btn-accent" id="dispatch-live-btn">Trigger Live Scrape Now</button>
+            </div>
           </div>
         </div>
       </div>
@@ -573,24 +585,89 @@ class ChannelDashboard {
     this.fetchLatestData();
     setInterval(() => this.fetchLatestData(), 5 * 60 * 1000);
     setInterval(() => this.updateClock(), 30 * 1000);
+    const savedTok = localStorage.getItem('hkf_gh_pat');
+    if (savedTok) {
+      document.getElementById('gh-token-input').value = savedTok;
+    }
   }
 
   async fetchLatestData(manual = false) {
-    if (location.protocol === 'file:') return;
     const btn = document.getElementById('manual-refresh-btn');
-    if (manual) btn.textContent = '↻ Syncing…';
+    const msg = document.getElementById('refresh-status-msg');
+    if (location.protocol === 'file:') {
+      if (manual) {
+        this.applyData(this.data);
+        btn.textContent = '✓ Refreshed';
+        setTimeout(() => (btn.textContent = '↻ Refresh Now'), 1500);
+      }
+      return;
+    }
+    if (manual) btn.textContent = '↻ Refreshing…';
     try {
       const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
       if (resp.ok) {
         const fresh = await resp.json();
         if (fresh && fresh.streams && fresh.clips) {
           this.applyData(fresh);
+          if (manual) {
+            msg.innerHTML = `<strong>Refreshed!</strong> Loaded snapshot from <code>${esc(fresh.generated_at)}</code>. Use <strong>Trigger Live Scrape Now</strong> below if you want a brand-new YouTube pull right now.`;
+          }
         }
       }
     } catch (_) {
       // keep current data
     } finally {
-      if (manual) btn.textContent = '↻ Sync';
+      if (manual) {
+        btn.textContent = '✓ Updated';
+        setTimeout(() => (btn.textContent = '↻ Refresh Now'), 1600);
+      }
+    }
+  }
+
+  async triggerLiveWorkflow() {
+    const msg = document.getElementById('refresh-status-msg');
+    const tok = (document.getElementById('gh-token-input').value || localStorage.getItem('hkf_gh_pat') || '').trim();
+    if (!tok) {
+      msg.innerHTML = `Paste a GitHub PAT (with <code>actions:write</code> on <code>haddkardifahad-dashboard</code>) or click <a href="https://github.com/sajeed-bsm/haddkardifahad-dashboard/actions/workflows/refresh-yt.yml" target="_blank" rel="noopener">Run on GitHub ↗</a>.`;
+      return;
+    }
+    const dBtn = document.getElementById('dispatch-live-btn');
+    dBtn.disabled = true;
+    dBtn.textContent = 'Triggering…';
+    try {
+      const r = await fetch('https://api.github.com/repos/sajeed-bsm/haddkardifahad-dashboard/actions/workflows/refresh-yt.yml/dispatches', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${tok}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ref: 'main' }),
+      });
+      if (!r.ok) {
+        const t = await r.text();
+        throw new Error(`GitHub API ${r.status}: ${t.slice(0, 120)}`);
+      }
+      msg.innerHTML = 'Live YouTube scrape started on GitHub Actions… waiting ~30s for updated <code>data.json</code>.';
+      dBtn.textContent = 'Scraping YT…';
+      let tries = 0;
+      const prevTs = this.data.generated_at_iso;
+      const poll = setInterval(async () => {
+        tries += 1;
+        await this.fetchLatestData(false);
+        if (this.data.generated_at_iso !== prevTs || tries >= 18) {
+          clearInterval(poll);
+          dBtn.disabled = false;
+          dBtn.textContent = 'Trigger Live Scrape Now';
+          msg.innerHTML = this.data.generated_at_iso !== prevTs
+            ? `<strong>Live refresh complete!</strong> Updated to <code>${esc(this.data.generated_at)}</code>.`
+            : 'Workflow triggered — GitHub Pages CDN may take another ~15s; click <strong>↻ Refresh Now</strong> shortly.';
+        }
+      }, 5000);
+    } catch (e) {
+      msg.textContent = `Could not trigger workflow: ${e.message}`;
+      dBtn.disabled = false;
+      dBtn.textContent = 'Trigger Live Scrape Now';
     }
   }
 
@@ -623,6 +700,21 @@ class ChannelDashboard {
 
   bindEvents() {
     document.getElementById('manual-refresh-btn').addEventListener('click', () => this.fetchLatestData(true));
+    document.getElementById('live-trigger-btn').addEventListener('click', () => {
+      const d = document.getElementById('refresh-drawer');
+      d.style.display = d.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('save-gh-token-btn').addEventListener('click', () => {
+      const v = document.getElementById('gh-token-input').value.trim();
+      if (v) {
+        localStorage.setItem('hkf_gh_pat', v);
+        document.getElementById('refresh-status-msg').textContent = 'Token saved in this browser only (localStorage).';
+      } else {
+        localStorage.removeItem('hkf_gh_pat');
+        document.getElementById('refresh-status-msg').textContent = 'Cleared saved token.';
+      }
+    });
+    document.getElementById('dispatch-live-btn').addEventListener('click', () => this.triggerLiveWorkflow());
     document.getElementById('toggle-filters-btn').addEventListener('click', () => {
       const panel = document.getElementById('filters-panel');
       const collapsed = panel.classList.toggle('collapsed-mobile');
