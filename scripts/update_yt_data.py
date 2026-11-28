@@ -3,10 +3,12 @@
 Refresh data.json from @HaddKardiFahad on YouTube using yt-dlp.
 Fetches live views, likes, comment counts, and recent comments for streams & shorts,
 auto-maps newly uploaded Shorts to queued local clips, and records hourly history.
+Never zeroes out existing likes/comments if a single video extraction fails.
 """
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
@@ -17,15 +19,23 @@ CHANNEL_URL = 'https://www.youtube.com/@HaddKardiFahad'
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def js_runtime_args():
+    node_path = shutil.which('node')
+    if node_path:
+        return ['--js-runtimes', f'node:{node_path}', '--remote-components', 'ejs:github']
+    return []
+
+
 def run_yt_dlp(args):
-    cmd = ['yt-dlp'] + args
+    cmd = ['yt-dlp'] + js_runtime_args() + args
     proc = subprocess.run(cmd, capture_output=True, text=True)
     return proc.stdout, proc.stderr, proc.returncode
 
 
 def fetch_flat(tab_url):
-    out, _, _ = run_yt_dlp(['--flat-playlist', '--dump-single-json', tab_url])
+    out, err, rc = run_yt_dlp(['--flat-playlist', '--dump-single-json', tab_url])
     if not out.strip():
+        print(f'flat empty for {tab_url} (rc={rc}): {err[:300]}', file=sys.stderr)
         return {}
     try:
         return json.loads(out)
@@ -33,16 +43,17 @@ def fetch_flat(tab_url):
         return {}
 
 
-def fetch_full_with_comments(tab_url):
-    out, _, _ = run_yt_dlp([
+def fetch_full_with_comments(target_urls):
+    if not target_urls:
+        return {}
+    urls = target_urls if isinstance(target_urls, list) else [target_urls]
+    out, err, rc = run_yt_dlp([
         '-i',
-        '--no-warnings',
         '--skip-download',
         '--write-comments',
         '--extractor-args', 'youtube:max_comments=25,all,15,10',
         '--dump-json',
-        tab_url,
-    ])
+    ] + urls)
     items = {}
     for line in out.splitlines():
         line = line.strip()
@@ -54,6 +65,10 @@ def fetch_full_with_comments(tab_url):
                 items[d['id']] = d
         except json.JSONDecodeError:
             continue
+    if err.strip():
+        for line in err.splitlines():
+            if 'ERROR:' in line:
+                print('yt-dlp:', line, file=sys.stderr)
     return items
 
 
@@ -86,12 +101,10 @@ def tokenize(s):
 
 
 def match_clip(yt_id, yt_title, clips, yt_to_local):
-    # 1. Exact known mapping or already linked yt_id
     mapped_file = yt_to_local.get(yt_id)
     for c in clips:
         if c.get('yt_id') == yt_id or (mapped_file and c['file'] == mapped_file):
             return c
-    # 2. Fuzzy match unlinked queued clips by title/headline/keys overlap
     yt_toks = tokenize(yt_title)
     best_c, best_score = None, 0.0
     for c in clips:
@@ -125,10 +138,14 @@ def main():
     streams_flat = {e['id']: e for e in (streams_flat_doc.get('entries') or []) if e.get('id')}
     shorts_flat = {e['id']: e for e in (shorts_flat_doc.get('entries') or []) if e.get('id')}
 
-    streams_full = fetch_full_with_comments(f'{CHANNEL_URL}/streams')
-    shorts_full = fetch_full_with_comments(f'{CHANNEL_URL}/shorts')
+    # Fetch full details + comments directly by video URLs (more reliable than tab expansion)
+    stream_urls = [f'https://www.youtube.com/watch?v={sid}' for sid in streams_flat.keys()]
+    short_urls = [f'https://www.youtube.com/shorts/{yid}' for yid in shorts_flat.keys()]
 
-    # Update subscriber count
+    streams_full = fetch_full_with_comments(stream_urls)
+    shorts_full = fetch_full_with_comments(short_urls)
+    print(f'Fetched flat: {len(streams_flat)} streams, {len(shorts_flat)} shorts | full: {len(streams_full)} streams, {len(shorts_full)} shorts')
+
     sub_count = (
         streams_flat_doc.get('channel_follower_count')
         or shorts_flat_doc.get('channel_follower_count')
@@ -138,7 +155,6 @@ def main():
     if sub_count is not None:
         data['channel']['subscribers'] = sub_count
 
-    # Update existing streams + detect any new streams
     existing_stream_ids = {s['id']: s for s in data['streams']}
     for s in data['streams']:
         sid = s['id']
@@ -154,15 +170,16 @@ def main():
             s['views'] = fu['view_count']
         elif fl.get('view_count') is not None:
             s['views'] = fl['view_count']
-        if fu.get('like_count') is not None:
-            s['likes'] = fu['like_count']
         if fu:
+            if fu.get('like_count') is not None:
+                s['likes'] = fu['like_count']
             raw_c = clean_comments(fu.get('comments'))
             cc = fu.get('comment_count')
-            s['comments'] = max(cc if cc is not None else 0, len(raw_c))
-            s['comment_list'] = raw_c
+            if cc is not None or raw_c:
+                s['comments'] = max(cc if cc is not None else 0, len(raw_c))
+                if raw_c:
+                    s['comment_list'] = raw_c
 
-    # Add any newly streamed broadcasts
     next_idx = len(data['streams']) + 1
     for sid, fl in reversed(list(streams_flat.items())):
         if sid in existing_stream_ids:
@@ -185,24 +202,19 @@ def main():
             'duration_sec': fu.get('duration') or fl.get('duration') or 0,
             'views': fu.get('view_count') if fu.get('view_count') is not None else (fl.get('view_count') or 0),
             'likes': fu.get('like_count'),
-            'comments': max(cc if cc is not None else 0, len(raw_c)),
+            'comments': max(cc if cc is not None else 0, len(raw_c)) if fu else None,
             'comment_list': raw_c,
             'age_restricted': not bool(fu),
             'work_dir': code,
             'cam_pos': 'TBD',
         })
 
-    # Update uploaded shorts + match any newly uploaded shorts
     all_yt_short_ids = list(shorts_flat.keys()) or list(shorts_full.keys())
     for yt_id in all_yt_short_ids:
         fl = shorts_flat.get(yt_id, {})
         fu = shorts_full.get(yt_id, {})
         yt_title = fu.get('title') or fl.get('title') or ''
-        views = fu.get('view_count') if fu.get('view_count') is not None else (fl.get('view_count') or 0)
-        likes = fu.get('like_count') or 0
-        raw_c = clean_comments(fu.get('comments'))
-        cc = fu.get('comment_count')
-        comments_cnt = max(cc if cc is not None else 0, len(raw_c))
+        views = fu.get('view_count') if fu.get('view_count') is not None else fl.get('view_count')
         upload_date = format_date(fu.get('upload_date'), '')
         yt_dur = fu.get('duration') or fl.get('duration')
 
@@ -211,18 +223,27 @@ def main():
             c['uploaded'] = True
             c['yt_id'] = yt_id
             c['yt_url'] = f'https://www.youtube.com/shorts/{yt_id}'
-            c['yt_title'] = yt_title or c.get('yt_title')
+            if yt_title:
+                c['yt_title'] = yt_title
             if yt_dur:
                 c['yt_duration'] = yt_dur
             if upload_date:
                 c['upload_date'] = upload_date
-            c['views'] = views
-            c['likes'] = likes
-            c['comments'] = comments_cnt
-            c['comment_list'] = raw_c
+            if views is not None:
+                c['views'] = views
+            if fu:
+                if fu.get('like_count') is not None:
+                    c['likes'] = fu['like_count']
+                raw_c = clean_comments(fu.get('comments'))
+                cc = fu.get('comment_count')
+                if cc is not None or raw_c:
+                    c['comments'] = max(cc if cc is not None else 0, len(raw_c))
+                if raw_c:
+                    c['comment_list'] = raw_c
             yt_to_local[yt_id] = c['file']
         else:
-            # Brand new short not in local backlog yet
+            raw_c = clean_comments(fu.get('comments')) if fu else []
+            cc = fu.get('comment_count') if fu else 0
             latest_stream = data['streams'][-1]['code'] if data['streams'] else 's5'
             data['clips'].append({
                 'file': f'yt-{yt_id}',
@@ -238,9 +259,9 @@ def main():
                 'yt_title': yt_title,
                 'yt_duration': yt_dur or 0,
                 'upload_date': upload_date or datetime.now(IST).strftime('%Y-%m-%d'),
-                'views': views,
-                'likes': likes,
-                'comments': comments_cnt,
+                'views': views or 0,
+                'likes': (fu.get('like_count') or 0) if fu else 0,
+                'comments': max(cc if cc is not None else 0, len(raw_c)),
                 'comment_list': raw_c,
             })
 
@@ -251,7 +272,6 @@ def main():
     data['generated_at'] = now_ist.strftime('%Y-%m-%d %H:%M IST')
     data['generated_at_iso'] = now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
 
-    # Append hourly snapshot for trend tracking
     shorts_views = sum(c.get('views') or 0 for c in data['clips'] if c.get('uploaded'))
     stream_views = sum(s.get('views') or 0 for s in data['streams'])
     total_likes = sum(c.get('likes') or 0 for c in data['clips'] if c.get('uploaded')) + sum(
