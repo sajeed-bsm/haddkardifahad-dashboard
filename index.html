@@ -156,7 +156,9 @@
   .section-head span { font-size: 12.5px; color: var(--text-dim); }
 
   /* Stream Cards */
-  .stream-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .stream-slider-wrap { position: relative; margin-bottom: 20px; }
+  .stream-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .slider-arrow, .stream-slider-meta { display: none; }
   .stream-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     overflow: hidden; cursor: pointer; transition: border-color 0.15s, background 0.15s;
@@ -321,8 +323,41 @@
     .kpi-row { gap: 12px; }
     .kpi-card { padding: 16px; }
     .kpi-value { font-size: 22px; }
-    .stream-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
-    .stream-card { flex: 0 0 80%; max-width: 300px; scroll-snap-align: start; }
+    .stream-slider-wrap { margin-bottom: 18px; }
+    .stream-grid {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      gap: 12px; padding: 2px 0 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .stream-grid::-webkit-scrollbar { display: none; }
+    .stream-card { flex: 0 0 100%; max-width: 100%; scroll-snap-align: center; }
+    .slider-arrow {
+      display: inline-flex; align-items: center; justify-content: center;
+      position: absolute; top: 100px; transform: translateY(-50%); z-index: 5;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.24); background: rgba(11,14,20,0.88);
+      color: var(--text); font-size: 20px; line-height: 1; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+      transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .slider-arrow:hover:not(:disabled), .slider-arrow:active:not(:disabled) {
+      border-color: var(--accent); background: rgba(20,25,36,0.96);
+    }
+    .slider-arrow:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+    .slider-arrow.prev { left: 8px; }
+    .slider-arrow.next { right: 8px; }
+    .stream-slider-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 10px; padding: 0 2px;
+    }
+    .slider-dots { display: flex; align-items: center; gap: 6px; }
+    .slider-dot {
+      width: 7px; height: 7px; border-radius: 999px; border: none; padding: 0;
+      background: var(--border-strong); cursor: pointer; transition: width 0.2s, background 0.2s;
+    }
+    .slider-dot.active { width: 20px; background: var(--accent); }
+    .slider-counter {
+      font-size: 12px; font-weight: 600; color: var(--text-dim); font-variant-numeric: tabular-nums;
+    }
     .ts-stream-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
     .ts-pill { flex-shrink: 0; }
     .chart-card { padding: 16px; }
@@ -446,7 +481,15 @@
         <h2>Streams Clipped</h2>
         <span>Tap a stream to filter · <a href="#thumbnails" id="jump-thumbs-link">Suggest thumbnails →</a></span>
       </div>
-      <div class="stream-grid" id="stream-cards"></div>
+      <div class="stream-slider-wrap">
+        <button type="button" class="slider-arrow prev" id="stream-prev" aria-label="Previous stream">&#8249;</button>
+        <div class="stream-grid" id="stream-cards"></div>
+        <button type="button" class="slider-arrow next" id="stream-next" aria-label="Next stream">&#8250;</button>
+        <div class="stream-slider-meta">
+          <div class="slider-dots" id="stream-dots"></div>
+          <span class="slider-counter" id="stream-counter">1 / 5</span>
+        </div>
+      </div>
 
       <div class="chart-grid-2">
         <div class="chart-card">
@@ -1359,6 +1402,14 @@ class Dashboard {
       this.renderTable();
     });
 
+    document.getElementById('stream-prev').addEventListener('click', () => this.stepStreamSlide(-1));
+    document.getElementById('stream-next').addEventListener('click', () => this.stepStreamSlide(1));
+    let streamScrollRaf = null;
+    document.getElementById('stream-cards').addEventListener('scroll', () => {
+      if (streamScrollRaf) cancelAnimationFrame(streamScrollRaf);
+      streamScrollRaf = requestAnimationFrame(() => this.syncStreamSliderFromScroll());
+    }, { passive: true });
+
     let rt;
     window.addEventListener('resize', () => {
       clearTimeout(rt);
@@ -1368,6 +1419,7 @@ class Dashboard {
           this.lastMobile = mob;
           this.renderCharts();
         }
+        this.syncStreamSliderUI();
       }, 200);
     });
   }
@@ -1490,6 +1542,76 @@ class Dashboard {
       `;
       container.appendChild(card);
     });
+    this.setupStreamSlider();
+  }
+
+  getStreamSlideMetrics() {
+    const grid = document.getElementById('stream-cards');
+    const cards = grid ? [...grid.querySelectorAll('.stream-card')] : [];
+    const step = cards.length > 1
+      ? Math.max(1, cards[1].offsetLeft - cards[0].offsetLeft)
+      : (cards[0]?.offsetWidth || 1);
+    return { grid, cards, step };
+  }
+
+  setupStreamSlider() {
+    const dotsWrap = document.getElementById('stream-dots');
+    const { grid, cards, step } = this.getStreamSlideMetrics();
+    const total = cards.length;
+    this.streamSlideIndex = Math.max(0, Math.min(this.streamSlideIndex || 0, Math.max(0, total - 1)));
+
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (i === this.streamSlideIndex ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to stream ${i + 1}`);
+      dot.addEventListener('click', () => this.goToStreamSlide(i));
+      dotsWrap.appendChild(dot);
+    }
+
+    if (grid && window.innerWidth <= 768 && this.streamSlideIndex > 0) {
+      grid.scrollTo({ left: this.streamSlideIndex * step, behavior: 'auto' });
+    }
+    this.syncStreamSliderUI();
+  }
+
+  goToStreamSlide(index) {
+    const { grid, cards, step } = this.getStreamSlideMetrics();
+    if (!grid || !cards.length) return;
+    const clamped = Math.max(0, Math.min(index, cards.length - 1));
+    this.streamSlideIndex = clamped;
+    grid.scrollTo({ left: clamped * step, behavior: 'smooth' });
+    this.syncStreamSliderUI();
+  }
+
+  stepStreamSlide(delta) {
+    this.goToStreamSlide((this.streamSlideIndex || 0) + delta);
+  }
+
+  syncStreamSliderFromScroll() {
+    const { grid, cards, step } = this.getStreamSlideMetrics();
+    if (!grid || !cards.length || window.innerWidth > 768) return;
+    const idx = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / step)));
+    if (idx !== this.streamSlideIndex) {
+      this.streamSlideIndex = idx;
+      this.syncStreamSliderUI();
+    }
+  }
+
+  syncStreamSliderUI() {
+    const { cards } = this.getStreamSlideMetrics();
+    const total = cards.length;
+    const idx = Math.max(0, Math.min(this.streamSlideIndex || 0, Math.max(0, total - 1)));
+    const prev = document.getElementById('stream-prev');
+    const next = document.getElementById('stream-next');
+    const counter = document.getElementById('stream-counter');
+    const dots = document.querySelectorAll('#stream-dots .slider-dot');
+
+    if (prev) prev.disabled = idx <= 0 || total <= 1;
+    if (next) next.disabled = idx >= total - 1 || total <= 1;
+    if (counter) counter.textContent = total ? `${idx + 1} / ${total}` : '0 / 0';
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
   }
 
   destroyChart(id) {
