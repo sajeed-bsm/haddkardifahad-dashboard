@@ -893,12 +893,12 @@ class ThumbnailAgent {
       drawCover(bg1, 0, 0, W * 0.68, H, 1.08);
       if (face) {
         ctx.save();
-        ctx.drawImage(face, 0, 0, face.width, face.height, W * 0.50, 0, W * 0.50, H);
+        ctx.drawImage(face, 0, 0, face.width, face.height, W * 0.59, 0, W * 0.41, H);
         ctx.restore();
       }
-      const g = ctx.createLinearGradient(0, 0, W * 0.65, 0);
+      const g = ctx.createLinearGradient(0, 0, W * 0.66, 0);
       g.addColorStop(0, 'rgba(9,11,16,0.68)');
-      g.addColorStop(0.7, 'rgba(9,11,16,0.2)');
+      g.addColorStop(0.75, 'rgba(9,11,16,0.22)');
       g.addColorStop(1, 'rgba(9,11,16,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
