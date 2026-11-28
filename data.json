@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28 15:13 IST",
+  "generated_at": "2026-11-28 16:14 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -347,7 +347,7 @@
       "yt_duration": 34,
       "upload_date": "2026-11-25",
       "views": 151,
-      "likes": 3,
+      "likes": 4,
       "comments": 0,
       "comment_list": []
     },
@@ -583,7 +583,7 @@
       "yt_title": "He faked me out and I fell for it 😭 #GTA6 #shorts",
       "yt_duration": 33,
       "upload_date": "2026-11-26",
-      "views": 70,
+      "views": 71,
       "likes": 5,
       "comments": 0,
       "comment_list": []
@@ -1792,7 +1792,7 @@
     "GDP_0XMwc4A": "s3-08-legendary-save.mp4",
     "gaqGwFmkHQU": "s3-10-random-npc.mp4"
   },
-  "generated_at_iso": "2026-11-28T09:43:25Z",
+  "generated_at_iso": "2026-11-28T10:44:20Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -1821,6 +1821,16 @@
       "shorts_views": 2887,
       "stream_views": 754,
       "likes": 140,
+      "comments": 11,
+      "subscribers": 60
+    },
+    {
+      "hour": "2026-11-28 16:00",
+      "ts_iso": "2026-11-28T10:44:20Z",
+      "total_views": 3642,
+      "shorts_views": 2888,
+      "stream_views": 754,
+      "likes": 141,
       "comments": 11,
       "subscribers": 60
     }
