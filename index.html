@@ -616,73 +616,75 @@ function relTime(iso) {
 /* ---------------- THUMBNAIL STUDIO AGENT ---------------- */
 const STREAM_THUMB_PRESETS = {
   s1: {
-    badge: 'GTA 6 • LAUNCH',
-    diagnosis: 'Your top Short (789 views) was "Busted in first 5 min". Replace the identical PS5-box pose with warm golden-hour Vice City key art and a specific crash/arrest hook.',
+    badge: 'GTA 6 • LAUNCH DAY',
+    diagnosis: 'Title: "GTA 6 LAUNCH DAY LIVE | First Time in Vice City | PS5". Uses a Techno Gamerz/Mythpat 16mm wide-angle PS5 reaction + beach ramp supercar jump.',
     geminiHero: 'assets/gemini-s1.jpg',
     scenePrimary: 'assets/bg-s1.jpg',
     sceneAlt: 'assets/miami-artdeco.jpg',
     options: [
-      { id: 'opt1', style: 'gemini', title: '1. Gemini Vice City Art (Hands on Head)', hook: 'BUSTED IN\n5 MINUTES?!', accent: '#f59e0b', why: 'Custom Gemini render in warm Miami golden hour matching your 789-view #1 Short.' },
-      { id: 'opt2', style: 'spotlight', title: '2. Police Cruiser Spotlight', hook: 'WORST START\nEVER?!', accent: '#ef4444', why: 'Red spotlight ring draws the eye straight to the wrecked car and sirens.' },
-      { id: 'opt3', style: 'split', title: '3. Real Ocean Drive vs. Chaos', hook: 'LAUNCH\nCHAOS', leftLbl: 'MIAMI', rightLbl: 'BUSTED', accent: '#0ea5e9', why: 'Contrasts real sunny Miami Ocean Drive photography with launch-day chaos.' },
-      { id: 'opt4', style: 'stat', title: '4. Golden-Hour Marathon Poster', hook: 'FIRST TIME\nIN VICE CITY', stat: '3H LIVE', accent: '#f97316', why: 'Warm sunset gradient and clear VOD session badge without neon clutter.' },
-      { id: 'opt5', style: 'pip', title: '5. Hinglish Stream Cam + Chat', hook: 'DOOM SCROLL\nIN GTA 6?!', chat: 'Chat: bhai 5 min bhi nahi hue', accent: '#14b8a6', why: 'Taps your 338-view doom-scroll hook with your actual stream cam look.' },
+      { id: 'opt1', style: 'gemini', title: '1. Launch Day PS5 Reaction (Viral Style)', hook: 'FIRST TIME\nIN VICE CITY!!', accent: '#f97316', why: 'Extreme wide-angle PS5 controller reaction + flying car & fireworks matching the Launch Day title.' },
+      { id: 'opt2', style: 'spotlight', title: '2. Busted in 5 Min Spotlight', hook: 'BUSTED IN\n5 MINUTES?!', accent: '#ef4444', why: 'Matches your #1 Short (789 views) with a red spotlight on the wrecked car.' },
+      { id: 'opt3', style: 'split', title: '3. Real Miami vs. Launch Chaos', hook: 'LAUNCH DAY\nCHAOS', leftLbl: 'EXPECTATION', rightLbl: 'REALITY', accent: '#0ea5e9', why: 'Contrasts real sunny Ocean Drive photography with launch-day chaos.' },
+      { id: 'opt4', style: 'stat', title: '4. 3-Hour Launch Marathon Poster', hook: 'GTA 6\nLAUNCH LIVE', stat: '3H 08M', accent: '#f59e0b', why: 'Warm golden-hour VOD poster built for browse feeds.' },
+      { id: 'opt5', style: 'pip', title: '5. Hinglish Stream Cam + Chat', hook: 'DOOM SCROLL\nIN GTA 6?!', chat: 'Chat: bhai 5 min bhi nahi hue', accent: '#14b8a6', why: 'Taps your 338-view doom-scroll hook with your real stream cam.' },
     ]
   },
   s2: {
-    badge: 'GTA 6 • DAY 2',
-    diagnosis: 'Age-restricted thumbnail/title hurt reach. Warm pastel Art Deco Vice City street + nervous grin sparks curiosity while staying safe for YouTube.',
+    badge: 'GTA 6 • STORY',
+    diagnosis: 'Title: "GTA 6 strip club done | Exploring the Story". Mythpat-style guilty peek reaction + VIP velvet-rope bouncer & paparazzi flashes (100% YouTube-safe).',
     geminiHero: 'assets/gemini-s2.jpg',
     scenePrimary: 'assets/miami-artdeco.jpg',
     sceneAlt: 'assets/miami-ocean.jpg',
     options: [
-      { id: 'opt1', style: 'gemini', title: '1. Gemini Pastel Art Deco Grin', hook: 'CHAT MADE\nME DO IT', accent: '#f59e0b', why: 'Custom Gemini render outside a warm amber Vice City Art Deco building.' },
-      { id: 'opt2', style: 'spotlight', title: '2. Ocean Drive Mystery Spotlight', hook: 'NEVER GOING\nBACK HERE', accent: '#ef4444', why: 'Real Miami Ocean Drive photo with curiosity ring avoiding age flags.' },
-      { id: 'opt3', style: 'split', title: '3. Sunset Palm vs. Club Street', hook: 'VICTIM\nCARD?!', leftLbl: 'DAY', rightLbl: 'NIGHT', accent: '#14b8a6', why: 'Highlights your s2-06 NPC comedy moment (151 Shorts views).' },
-      { id: 'opt4', style: 'stat', title: '4. Warm Dusk Session Poster', hook: 'VICE CITY\nAFTER DARK', stat: '5H 17M', accent: '#f97316', why: 'Warm amber dusk framing targeting long-session gaming viewers.' },
-      { id: 'opt5', style: 'pip', title: '5. Hinglish Roast + Stream Cam', hook: 'SORRY UNCLE\nGALTI SE', chat: 'Fahad: hello aunty, sorry uncle', accent: '#f59e0b', why: 'Direct callback to your s2-02 Hinglish comedy moment.' },
+      { id: 'opt1', style: 'gemini', title: '1. Caught in 4K Club Reaction (Mythpat Style)', hook: 'CAUGHT IN\n4K?!', accent: '#f59e0b', why: 'Guilty peeking reaction + VIP velvet rope & paparazzi flashes matches the title without triggering age gates.' },
+      { id: 'opt2', style: 'spotlight', title: '2. VIP Entrance Mystery Spotlight', hook: 'NEVER GOING\nBACK HERE', accent: '#ef4444', why: 'Real Miami Beach Ocean Drive photo with curiosity spotlight.' },
+      { id: 'opt3', style: 'split', title: '3. Day vs. Night Story Split', hook: 'CHAT MADE\nME DO IT', leftLbl: 'INNOCENT', rightLbl: 'CAUGHT', accent: '#14b8a6', why: 'Classic blame-the-chat progression matching your s2-05 clip.' },
+      { id: 'opt4', style: 'stat', title: '4. 5-Hour Story Night Poster', hook: 'VICE CITY\nAFTER DARK', stat: '5H 17M', accent: '#f97316', why: 'Warm dusk contrast avoiding explicit visuals.' },
+      { id: 'opt5', style: 'pip', title: '5. Aunty Karen Hinglish Roast', hook: 'SORRY UNCLE\nGALTI SE', chat: 'Fahad: hello aunty, sorry uncle', accent: '#f59e0b', why: 'Callback to your s2-02 and s2-06 Shorts.' },
     ]
   },
   s3: {
-    badge: 'GTA 6 • CH 1',
-    diagnosis: 'Your 8h 23m marathon produced 7 Shorts averaging 223 views each (10x stream views). Feature the coastal drift + "1 Viewer" storyline.',
+    badge: 'GTA 6 • CH 1 DONE',
+    diagnosis: 'Title: "GTA 6 Chapter 1 Done! | Exploring the Story". Techno Gamerz orange-teal finale bridge chase with police choppers + shocked headset reaction.',
     geminiHero: 'assets/gemini-s3.jpg',
     scenePrimary: 'assets/bg-s3.jpg',
     sceneAlt: 'assets/miami-ocean.jpg',
     options: [
-      { id: 'opt1', style: 'gemini', title: '1. Gemini Causeway Drift + Headset', hook: 'STREAMING TO\n1 VIEWER?!', accent: '#0ea5e9', why: 'Custom Gemini render with your headset reaction + green coupe on the Miami bridge.' },
-      { id: 'opt2', style: 'spotlight', title: '2. Night Coupe Spotlight', hook: 'HELPING A\nRANDOM NPC', accent: '#14b8a6', why: 'Directly mirrors your 598-view #2 Short using your actual S3 gameplay.' },
-      { id: 'opt3', style: 'split', title: '3. Miami Coast vs. Night Grind', hook: 'CHAPTER 1\nDONE!!', leftLbl: 'START', rightLbl: 'FINALE', accent: '#f59e0b', why: 'Strong progression framing for viewers catching up on Chapter 1.' },
-      { id: 'opt4', style: 'stat', title: '4. 8-Hour Marathon Poster', hook: '8 HOURS\nNON-STOP', stat: '8H 23M', accent: '#f97316', why: 'Length badge signals commitment and attracts marathon VOD watchers.' },
-      { id: 'opt5', style: 'pip', title: '5. Chef / Fish Hinglish Meme', hook: 'BOUGHT GTA 6\nTO COOK FISH', chat: 'Chat: legendary save bro', accent: '#0ea5e9', why: 'Absurdist hook stops scrollers cold in YouTube Home feeds.' },
+      { id: 'opt1', style: 'gemini', title: '1. Chapter 1 Finale Chase (Techno Style)', hook: 'CHAPTER 1\nDONE!!', accent: '#0ea5e9', why: 'Helicopter searchlights, smashed barricades & headset shock directly match the Chapter 1 Done title.' },
+      { id: 'opt2', style: 'spotlight', title: '2. Random NPC Car Spotlight', hook: 'HELPING A\nRANDOM NPC', accent: '#14b8a6', why: 'Mirrors your 598-view #2 Short using real S3 gameplay.' },
+      { id: 'opt3', style: 'split', title: '3. 1 Viewer vs. Finale Split', hook: 'STREAMING TO\n1 VIEWER?!', leftLbl: '1 VIEWER', rightLbl: 'CH 1 DONE', accent: '#f59e0b', why: 'Connects your highest-commented Short (8 comments) to the Chapter 1 finale.' },
+      { id: 'opt4', style: 'stat', title: '4. 8-Hour Marathon Poster', hook: '8 HOURS\nNON-STOP', stat: '8H 23M', accent: '#f97316', why: 'Marathon duration badge draws binge-watchers.' },
+      { id: 'opt5', style: 'pip', title: '5. Bought GTA 6 to Cook Fish', hook: 'BOUGHT GTA 6\nTO COOK FISH', chat: 'Chat: legendary save bro', accent: '#0ea5e9', why: 'Absurdist meme angle from your s3-03 clip.' },
     ]
   },
   s4: {
-    badge: 'GTA 6 • CH 2',
-    diagnosis: 'Lowest stream views (77) because its old thumbnail matched S1-S3. Use the golden-hour airborne truck crash (s4-02)!',
+    badge: 'CH 2 • MONEY GRIND',
+    diagnosis: 'Title: "GTA 6 CHAPTER 2 | Exploring the Story | MONEY GRIND". Adds flying cash overlay + golden-hour crash action to match Money Grind.',
     geminiHero: 'assets/gemini-s4.jpg',
     scenePrimary: 'assets/bg-s4-crash.jpg',
     sceneAlt: 'assets/bg-s4-kiss.jpg',
+    moneyOverlay: true,
     options: [
-      { id: 'opt1', style: 'gemini', title: '1. Gemini Offroad Truck + Laugh', hook: 'TRUCK\nBODIED ME', accent: '#f97316', why: 'Warm golden-hour Gemini render of the truck launching the dirt bike.' },
-      { id: 'opt2', style: 'spotlight', title: '2. "Come Out & Slay" Truck Circle', hook: 'WAIT WHAT\nIS THAT?!', accent: '#f59e0b', why: 'Real S4 gameplay frame with spotlight ring on the truck decal.' },
-      { id: 'opt3', style: 'split', title: '3. Jason & Lucia vs. Crash Split', hook: 'KISS FOR\nVIEWS?!', leftLbl: 'ROMANCE', rightLbl: 'CRASH', accent: '#ef4444', why: 'Pairs two real S4 gameplay moments (s4-19 and s4-02) cleanly.' },
-      { id: 'opt4', style: 'stat', title: '4. Sunset Money Grind Poster', hook: 'MONEY\nGRIND CH 2', stat: '23 CLIPS', accent: '#f59e0b', why: 'Warm amber sunset wash on real gameplay distinct from Chapter 1.' },
-      { id: 'opt5', style: 'pip', title: '5. India Activa Hinglish Cam', hook: 'ACTIVA IN\nGTA 6?!', chat: 'Fahad: full India wali feel aa gayi', accent: '#14b8a6', why: 'Localized Indian gaming humor with your real S4 webcam overlay.' },
+      { id: 'opt1', style: 'gemini', title: '1. Chapter 2 Money Grind + Crash', hook: 'CH 2 MONEY\nGRIND!!', accent: '#22c55e', why: 'Flying dollar bills + truck crash energy matches both Money Grind and s4-02.' },
+      { id: 'opt2', style: 'spotlight', title: '2. "Come Out & Slay" Truck Circle', hook: 'TRUCK\nBODIED ME', accent: '#f59e0b', why: 'Real S4 airborne crash frame with spotlight ring.' },
+      { id: 'opt3', style: 'split', title: '3. Jason & Lucia vs. Crash Split', hook: 'KISS FOR\nVIEWS?!', leftLbl: 'ROMANCE', rightLbl: 'CRASH', accent: '#ef4444', why: 'Pairs two real S4 gameplay moments (s4-19 and s4-02).' },
+      { id: 'opt4', style: 'stat', title: '4. Cash Grind Poster', hook: 'MONEY\nGRIND CH 2', stat: '23 CLIPS', accent: '#f59e0b', why: 'Warm amber sunset wash on real S4 gameplay.' },
+      { id: 'opt5', style: 'pip', title: '5. India Activa Hinglish Cam', hook: 'ACTIVA IN\nGTA 6?!', chat: 'Fahad: full India wali feel aa gayi', accent: '#14b8a6', why: 'Localized Indian gaming humor with your real S4 webcam.' },
     ]
   },
   s5: {
-    badge: 'GTA 6 • CH 3',
-    diagnosis: 'Highest stream views (193) with 28 clips ready. Spotlight the sunny Ocean Drive G-Wagon arrival or 4-star bike escape.',
+    badge: 'VICE CITY • GRIND',
+    diagnosis: 'Title: "GTA 6 CHAPTER 2 | Finally Reaching Vice City | MONEY GRIND". Features the matte-black G-Wagon arrival on South Beach + flying cash.',
     geminiHero: 'assets/gemini-s5.jpg',
     scenePrimary: 'assets/bg-s5-save.jpg',
     sceneAlt: 'assets/miami-artdeco.jpg',
+    moneyOverlay: true,
     options: [
-      { id: 'opt1', style: 'gemini', title: '1. Gemini Ocean Drive G-Wagon', hook: 'STOLE A\nG-WAGON?!', accent: '#14b8a6', why: 'Sunlit Miami South Beach Gemini key art pointing at the matte black G-Wagon.' },
+      { id: 'opt1', style: 'gemini', title: '1. Finally Reaching Vice City ($ Grind)', hook: 'FINALLY IN\nVICE CITY!!', accent: '#14b8a6', why: 'Directly matches "Finally Reaching Vice City | MONEY GRIND" with G-Wagon & flying cash.' },
       { id: 'opt2', style: 'spotlight', title: '2. Construction Cone Near-Miss', hook: 'EPIC SAVE\nINTO DEATH', accent: '#ef4444', why: 'Real S5 gameplay spotlighting the tight construction-cone dodge from s5-22.' },
-      { id: 'opt3', style: 'split', title: '3. Real South Beach vs. S5 Escape', hook: 'FINALLY IN\nVICE CITY', leftLbl: 'REAL MIAMI', rightLbl: 'IN GAME', accent: '#f59e0b', why: 'Pairs real Ocean Drive photography with actual S5 Vice City gameplay.' },
-      { id: 'opt4', style: 'stat', title: '4. Vice City Heist Poster', hook: 'HEIST\nW STRAT', stat: '28 CLIPS', accent: '#f97316', why: 'Clean golden-hour poster with bold heist hook.' },
-      { id: 'opt5', style: 'pip', title: '5. Fake Strike Prank Cam', hook: 'FAKE YT\nSTRIKE PRANK', chat: 'Chat: bhai heart attack aa gaya', accent: '#ef4444', why: 'Creator-drama angle from s5-09 drives high curiosity among subscribers.' },
+      { id: 'opt3', style: 'split', title: '3. Real South Beach vs. S5 Escape', hook: 'STOLE A\nG-WAGON?!', leftLbl: 'MIAMI', rightLbl: 'HEIST', accent: '#f59e0b', why: 'Pairs real Ocean Drive photography with S5 heist gameplay.' },
+      { id: 'opt4', style: 'stat', title: '4. Vice City Money Grind Poster', hook: 'MONEY GRIND\nVICE CITY', stat: '28 CLIPS', accent: '#f97316', why: 'Clean golden-hour poster with session hook.' },
+      { id: 'opt5', style: 'pip', title: '5. Fake Strike Prank Cam', hook: 'FAKE YT\nSTRIKE PRANK', chat: 'Chat: bhai heart attack aa gaya', accent: '#ef4444', why: 'Creator-drama angle from s5-09 drives high curiosity.' },
     ]
   }
 };
@@ -947,8 +949,33 @@ class ThumbnailAgent {
     const lines = (opt.hook || 'GTA 6 LIVE').toUpperCase().split('\n').filter(Boolean).slice(0, 3);
     const accent = opt.accent || '#f59e0b';
 
+    const drawFlyingCash = () => {
+      if (!preset.moneyOverlay) return;
+      const bills = [
+        [140, 290, -24, 1.05], [380, 420, 18, 0.9], [540, 220, -12, 0.85],
+        [240, 540, 32, 1.15], [640, 490, -28, 0.95], [470, 620, 14, 1.1]
+      ];
+      bills.forEach(([bx, by, rot, sc]) => {
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(rot * Math.PI / 180);
+        ctx.scale(sc, sc);
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10;
+        ctx.fillStyle = '#16a34a';
+        ctx.strokeStyle = '#dcfce7';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(-48, -24, 96, 48, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#bbf7d0';
+        ctx.font = '900 26px "Inter", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('$', 0, 1);
+        ctx.restore();
+      });
+    };
+
     if (opt.style === 'gemini' || opt.style === 'reaction') {
       drawCover(hero, 0, 0, W, H, 1.0, false);
+      if (opt.style === 'gemini') drawFlyingCash();
       const g = ctx.createLinearGradient(0, 0, W * 0.56, 0);
       g.addColorStop(0, 'rgba(9,11,16,0.62)');
       g.addColorStop(0.7, 'rgba(9,11,16,0.18)');
