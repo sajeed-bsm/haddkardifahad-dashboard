@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 06:14 IST",
+  "generated_at": "2026-11-29 07:32 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -412,7 +412,7 @@
       "yt_duration": 45,
       "upload_date": "2026-11-26",
       "views": 152,
-      "likes": 10,
+      "likes": 11,
       "comments": 8,
       "comment_list": [
         {
@@ -1792,7 +1792,7 @@
     "GDP_0XMwc4A": "s3-08-legendary-save.mp4",
     "gaqGwFmkHQU": "s3-10-random-npc.mp4"
   },
-  "generated_at_iso": "2026-11-29T00:44:13Z",
+  "generated_at_iso": "2026-11-29T02:02:50Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -1971,6 +1971,16 @@
       "shorts_views": 2903,
       "stream_views": 754,
       "likes": 141,
+      "comments": 11,
+      "subscribers": 60
+    },
+    {
+      "hour": "2026-11-29 07:00",
+      "ts_iso": "2026-11-29T02:02:50Z",
+      "total_views": 3657,
+      "shorts_views": 2903,
+      "stream_views": 754,
+      "likes": 142,
       "comments": 11,
       "subscribers": 60
     }
