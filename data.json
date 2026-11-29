@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 07:32 IST",
+  "generated_at": "2026-11-29 09:20 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -411,7 +411,7 @@
       "yt_title": "Streaming GTA 6 to exactly ONE viewer 😭 #GTA6 #shorts",
       "yt_duration": 45,
       "upload_date": "2026-11-26",
-      "views": 152,
+      "views": 153,
       "likes": 11,
       "comments": 8,
       "comment_list": [
@@ -650,7 +650,7 @@
       "yt_duration": 25,
       "upload_date": "2026-11-26",
       "views": 599,
-      "likes": 12,
+      "likes": 13,
       "comments": 0,
       "comment_list": []
     },
@@ -1792,7 +1792,7 @@
     "GDP_0XMwc4A": "s3-08-legendary-save.mp4",
     "gaqGwFmkHQU": "s3-10-random-npc.mp4"
   },
-  "generated_at_iso": "2026-11-29T02:02:50Z",
+  "generated_at_iso": "2026-11-29T03:50:52Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -1981,6 +1981,16 @@
       "shorts_views": 2903,
       "stream_views": 754,
       "likes": 142,
+      "comments": 11,
+      "subscribers": 60
+    },
+    {
+      "hour": "2026-11-29 09:00",
+      "ts_iso": "2026-11-29T03:50:52Z",
+      "total_views": 3658,
+      "shorts_views": 2904,
+      "stream_views": 754,
+      "likes": 143,
       "comments": 11,
       "subscribers": 60
     }
