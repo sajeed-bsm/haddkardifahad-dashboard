@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 23:07 IST",
+  "generated_at": "2026-11-30 00:08 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -56,7 +56,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/BoN62PYKGvA/hqdefault.jpg",
       "upload_date": "2026-11-21",
       "duration_sec": 30214,
-      "views": 155,
+      "views": 156,
       "likes": 20,
       "age_restricted": false,
       "work_dir": "gta6-ch1",
@@ -94,7 +94,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/96uGlflcWRk/hqdefault.jpg",
       "upload_date": "2026-11-26",
       "duration_sec": 12542,
-      "views": 195,
+      "views": 197,
       "likes": 10,
       "age_restricted": false,
       "work_dir": "s5",
@@ -411,7 +411,7 @@
       "yt_title": "Streaming GTA 6 to exactly ONE viewer 😭 #GTA6 #shorts",
       "yt_duration": 45,
       "upload_date": "2026-11-26",
-      "views": 156,
+      "views": 157,
       "likes": 11,
       "comments": 8,
       "comment_list": [
@@ -492,7 +492,7 @@
       "yt_title": "I bought GTA 6 just to cook fish 🐟🔥 #GTA6 #shorts",
       "yt_duration": 27,
       "upload_date": "2026-11-26",
-      "views": 157,
+      "views": 158,
       "likes": 5,
       "comments": 0,
       "comment_list": []
@@ -694,8 +694,8 @@
       "yt_title": "This truck absolutely bodied me 💀 #gta6 #fails #ps5",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 299,
-      "likes": 2,
+      "views": 410,
+      "likes": 3,
       "comments": 0
     },
     {
@@ -738,7 +738,7 @@
       "yt_duration": 11,
       "upload_date": "2026-11-29",
       "views": 2,
-      "likes": 0,
+      "likes": 1,
       "comments": 0
     },
     {
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 5,
+      "views": 7,
       "likes": 0,
       "comments": 0
     },
@@ -911,7 +911,7 @@
       "yt_title": "Interstellar cornfield chase, but make it Rockstar 🌽 #gta6 #interstellar",
       "yt_duration": 39,
       "upload_date": "2026-11-29",
-      "views": 0,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -1811,7 +1811,7 @@
       "yt_title": "Chat's requests got out of hand 😭 #gta6 #lucia #chat",
       "yt_duration": 17,
       "upload_date": "2026-11-29",
-      "views": 62,
+      "views": 74,
       "likes": 1,
       "comments": 0,
       "comment_list": []
@@ -1830,8 +1830,8 @@
       "yt_title": "Finally, men get objectified too 😭 #gta6 #ps5 #funny",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 55,
-      "likes": 1,
+      "views": 72,
+      "likes": 0,
       "comments": 0,
       "comment_list": []
     }
@@ -1858,7 +1858,7 @@
     "qg6yMmBVEBs": "yt-qg6yMmBVEBs",
     "rjrcYsT4qSg": "yt-rjrcYsT4qSg"
   },
-  "generated_at_iso": "2026-11-29T17:37:40Z",
+  "generated_at_iso": "2026-11-29T18:38:56Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2187,6 +2187,16 @@
       "shorts_views": 3377,
       "stream_views": 757,
       "likes": 150,
+      "comments": 11,
+      "subscribers": 62
+    },
+    {
+      "hour": "2026-11-30 00:00",
+      "ts_iso": "2026-11-29T18:38:56Z",
+      "total_views": 4285,
+      "shorts_views": 3525,
+      "stream_views": 760,
+      "likes": 151,
       "comments": 11,
       "subscribers": 62
     }
