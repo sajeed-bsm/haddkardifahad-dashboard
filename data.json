@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 12:45 IST",
+  "generated_at": "2026-11-30 14:52 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -694,7 +694,7 @@
       "yt_title": "This truck absolutely bodied me 💀 #gta6 #fails #ps5",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 696,
+      "views": 701,
       "likes": 3,
       "comments": 0
     },
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 18,
+      "views": 24,
       "likes": 0,
       "comments": 0
     },
@@ -822,8 +822,8 @@
       "yt_title": "Vicki is the new baddie, sorry Lucia 💅 #gta6 #lucia #vicky",
       "yt_duration": 7,
       "upload_date": "2026-11-29",
-      "views": 132,
-      "likes": 1,
+      "views": 140,
+      "likes": 2,
       "comments": 0
     },
     {
@@ -1811,7 +1811,7 @@
       "yt_title": "Chat's requests got out of hand 😭 #gta6 #lucia #chat",
       "yt_duration": 17,
       "upload_date": "2026-11-29",
-      "views": 125,
+      "views": 126,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1858,7 +1858,7 @@
     "qg6yMmBVEBs": "yt-qg6yMmBVEBs",
     "rjrcYsT4qSg": "yt-rjrcYsT4qSg"
   },
-  "generated_at_iso": "2026-11-30T07:15:24Z",
+  "generated_at_iso": "2026-11-30T09:22:40Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2297,6 +2297,16 @@
       "shorts_views": 4002,
       "stream_views": 760,
       "likes": 152,
+      "comments": 11,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-11-30 14:00",
+      "ts_iso": "2026-11-30T09:22:40Z",
+      "total_views": 4782,
+      "shorts_views": 4022,
+      "stream_views": 760,
+      "likes": 153,
       "comments": 11,
       "subscribers": 63
     }
