@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 16:32 IST",
+  "generated_at": "2026-11-30 18:28 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -56,7 +56,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/BoN62PYKGvA/hqdefault.jpg",
       "upload_date": "2026-11-21",
       "duration_sec": 30214,
-      "views": 156,
+      "views": 157,
       "likes": 20,
       "age_restricted": false,
       "work_dir": "gta6-ch1",
@@ -694,7 +694,7 @@
       "yt_title": "This truck absolutely bodied me 💀 #gta6 #fails #ps5",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 699,
+      "views": 705,
       "likes": 3,
       "comments": 0
     },
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 24,
+      "views": 25,
       "likes": 0,
       "comments": 0
     },
@@ -911,7 +911,7 @@
       "yt_title": "Interstellar cornfield chase, but make it Rockstar 🌽 #gta6 #interstellar",
       "yt_duration": 39,
       "upload_date": "2026-11-29",
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "comments": 0
     },
@@ -1811,7 +1811,7 @@
       "yt_title": "Chat's requests got out of hand 😭 #gta6 #lucia #chat",
       "yt_duration": 17,
       "upload_date": "2026-11-29",
-      "views": 125,
+      "views": 130,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1830,7 +1830,7 @@
       "yt_title": "Finally, men get objectified too 😭 #gta6 #ps5 #funny",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 106,
+      "views": 109,
       "likes": 0,
       "comments": 0,
       "comment_list": []
@@ -1858,7 +1858,7 @@
     "qg6yMmBVEBs": "yt-qg6yMmBVEBs",
     "rjrcYsT4qSg": "yt-rjrcYsT4qSg"
   },
-  "generated_at_iso": "2026-11-30T11:02:04Z",
+  "generated_at_iso": "2026-11-30T12:58:49Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2316,6 +2316,16 @@
       "total_views": 4779,
       "shorts_views": 4019,
       "stream_views": 760,
+      "likes": 153,
+      "comments": 11,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-11-30 18:00",
+      "ts_iso": "2026-11-30T12:58:49Z",
+      "total_views": 4796,
+      "shorts_views": 4035,
+      "stream_views": 761,
       "likes": 153,
       "comments": 11,
       "subscribers": 63
