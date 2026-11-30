@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 01:32 IST",
+  "generated_at": "2026-12-01 03:18 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -229,7 +229,7 @@
       "yt_title": "I Bought GTA 5 at 9 Years Old 😭 Streaming GTA 6 every day! #GTA6 #GTA5 #Shorts #Gaming #GTAVI #Live",
       "yt_duration": 77,
       "upload_date": "2026-11-18",
-      "views": 45,
+      "views": 44,
       "likes": 7,
       "comments": 1,
       "comment_list": [
@@ -346,7 +346,7 @@
       "yt_title": "Aunt Karen played the victim 💀GTA 6 NPCs have no shame game?#GTA6 #ViceCity #NPC #Shorts",
       "yt_duration": 34,
       "upload_date": "2026-11-25",
-      "views": 153,
+      "views": 154,
       "likes": 4,
       "comments": 0,
       "comment_list": []
@@ -737,8 +737,8 @@
       "yt_title": "Driving like an Activa in India 🛵 #gta6 #desigamer #ps5",
       "yt_duration": 11,
       "upload_date": "2026-11-29",
-      "views": 1,
-      "likes": 1,
+      "views": 3,
+      "likes": 3,
       "comments": 0
     },
     {
@@ -757,9 +757,9 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 41,
+      "views": 32,
       "likes": 1,
-      "comments": 1,
+      "comments": 0,
       "comment_list": [
         {
           "author": "@SiddNova",
@@ -920,8 +920,8 @@
       "yt_title": "Interstellar cornfield chase, but make it Rockstar 🌽 #gta6 #interstellar",
       "yt_duration": 39,
       "upload_date": "2026-11-29",
-      "views": 16,
-      "likes": 1,
+      "views": 17,
+      "likes": 2,
       "comments": 0
     },
     {
@@ -984,7 +984,7 @@
       "yt_title": "Should I stoop low for views like other streamers? 😤 #GTA6 #gaming",
       "yt_duration": 42,
       "upload_date": "2026-11-30",
-      "views": 1,
+      "views": 15,
       "likes": 0,
       "comments": 0
     },
@@ -1006,7 +1006,7 @@
       "yt_title": "Killed Lucia and lost all the heist money 💀 #GTA6 #heist",
       "yt_duration": 26,
       "upload_date": "2026-11-30",
-      "views": 3,
+      "views": 9,
       "likes": 0,
       "comments": 0
     },
@@ -1028,7 +1028,7 @@
       "yt_title": "\"Play blindfolded\"? Not that kind of channel 😂 #GTA6 #Shorts",
       "yt_duration": 11,
       "upload_date": "2026-11-30",
-      "views": 0,
+      "views": 15,
       "likes": 0,
       "comments": 0
     },
@@ -1820,7 +1820,7 @@
       "yt_title": "Chat's requests got out of hand 😭 #gta6 #lucia #chat",
       "yt_duration": 17,
       "upload_date": "2026-11-29",
-      "views": 165,
+      "views": 168,
       "likes": 3,
       "comments": 0,
       "comment_list": []
@@ -1839,7 +1839,7 @@
       "yt_title": "Finally, men get objectified too 😭 #gta6 #ps5 #funny",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 117,
+      "views": 114,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-11-30T20:02:31Z",
+  "generated_at_iso": "2026-11-30T21:48:04Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2401,6 +2401,16 @@
       "stream_views": 761,
       "likes": 162,
       "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-01 03:00",
+      "ts_iso": "2026-11-30T21:48:04Z",
+      "total_views": 4905,
+      "shorts_views": 4144,
+      "stream_views": 761,
+      "likes": 165,
+      "comments": 11,
       "subscribers": 63
     }
   ]
