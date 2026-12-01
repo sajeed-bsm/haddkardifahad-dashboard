@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 17:29 IST",
+  "generated_at": "2026-12-01 19:34 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -694,7 +694,7 @@
       "yt_title": "This truck absolutely bodied me 💀 #gta6 #fails #ps5",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 709,
+      "views": 711,
       "likes": 4,
       "comments": 0
     },
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 52,
+      "views": 54,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -1820,7 +1820,7 @@
       "yt_title": "Chat's requests got out of hand 😭 #gta6 #lucia #chat",
       "yt_duration": 17,
       "upload_date": "2026-11-29",
-      "views": 190,
+      "views": 191,
       "likes": 3,
       "comments": 0,
       "comment_list": []
@@ -1839,7 +1839,7 @@
       "yt_title": "Finally, men get objectified too 😭 #gta6 #ps5 #funny",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 126,
+      "views": 128,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-01T11:59:41Z",
+  "generated_at_iso": "2026-12-01T14:04:42Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2478,6 +2478,16 @@
       "ts_iso": "2026-12-01T11:59:41Z",
       "total_views": 5012,
       "shorts_views": 4250,
+      "stream_views": 762,
+      "likes": 165,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-01 19:00",
+      "ts_iso": "2026-12-01T14:04:42Z",
+      "total_views": 5019,
+      "shorts_views": 4257,
       "stream_views": 762,
       "likes": 165,
       "comments": 12,
