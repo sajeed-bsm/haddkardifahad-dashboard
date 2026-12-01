@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 05:27 IST",
+  "generated_at": "2026-12-01 06:56 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 45,
+      "views": 42,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -984,7 +984,7 @@
       "yt_title": "Should I stoop low for views like other streamers? 😤 #GTA6 #gaming",
       "yt_duration": 42,
       "upload_date": "2026-11-30",
-      "views": 19,
+      "views": 18,
       "likes": 0,
       "comments": 0
     },
@@ -1006,7 +1006,7 @@
       "yt_title": "Killed Lucia and lost all the heist money 💀 #GTA6 #heist",
       "yt_duration": 26,
       "upload_date": "2026-11-30",
-      "views": 13,
+      "views": 14,
       "likes": 0,
       "comments": 0
     },
@@ -1028,7 +1028,7 @@
       "yt_title": "\"Play blindfolded\"? Not that kind of channel 😂 #GTA6 #Shorts",
       "yt_duration": 11,
       "upload_date": "2026-11-30",
-      "views": 25,
+      "views": 28,
       "likes": 0,
       "comments": 0
     },
@@ -1839,7 +1839,7 @@
       "yt_title": "Finally, men get objectified too 😭 #gta6 #ps5 #funny",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 118,
+      "views": 121,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-11-30T23:57:39Z",
+  "generated_at_iso": "2026-12-01T01:26:00Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2428,6 +2428,16 @@
       "ts_iso": "2026-11-30T23:57:39Z",
       "total_views": 4950,
       "shorts_views": 4189,
+      "stream_views": 761,
+      "likes": 165,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-01 06:00",
+      "ts_iso": "2026-12-01T01:26:00Z",
+      "total_views": 4953,
+      "shorts_views": 4192,
       "stream_views": 761,
       "likes": 165,
       "comments": 12,
