@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 13:46 IST",
+  "generated_at": "2026-12-02 16:38 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -56,7 +56,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/BoN62PYKGvA/hqdefault.jpg",
       "upload_date": "2026-11-21",
       "duration_sec": 30214,
-      "views": 157,
+      "views": 158,
       "likes": 20,
       "age_restricted": false,
       "work_dir": "gta6-ch1",
@@ -831,7 +831,7 @@
       "yt_title": "Vicki is the new baddie, sorry Lucia 💅 #gta6 #lucia #vicky",
       "yt_duration": 7,
       "upload_date": "2026-11-29",
-      "views": 143,
+      "views": 145,
       "likes": 3,
       "comments": 0
     },
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-02T08:16:07Z",
+  "generated_at_iso": "2026-12-02T11:08:08Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2569,6 +2569,16 @@
       "total_views": 5056,
       "shorts_views": 4292,
       "stream_views": 764,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-02 16:00",
+      "ts_iso": "2026-12-02T11:08:08Z",
+      "total_views": 5059,
+      "shorts_views": 4294,
+      "stream_views": 765,
       "likes": 166,
       "comments": 12,
       "subscribers": 63
