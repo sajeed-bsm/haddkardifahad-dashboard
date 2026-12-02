@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 19:21 IST",
+  "generated_at": "2026-12-02 21:38 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -75,7 +75,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/lgUAn_R4M_M/hqdefault.jpg",
       "upload_date": "2026-11-25",
       "duration_sec": 10947,
-      "views": 77,
+      "views": 78,
       "likes": 7,
       "age_restricted": false,
       "work_dir": "s4",
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 66,
+      "views": 68,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -984,7 +984,7 @@
       "yt_title": "Should I stoop low for views like other streamers? 😤 #GTA6 #gaming",
       "yt_duration": 42,
       "upload_date": "2026-11-30",
-      "views": 26,
+      "views": 27,
       "likes": 0,
       "comments": 0
     },
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-02T13:51:28Z",
+  "generated_at_iso": "2026-12-02T16:08:15Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2589,6 +2589,16 @@
       "total_views": 5061,
       "shorts_views": 4296,
       "stream_views": 765,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-02 21:00",
+      "ts_iso": "2026-12-02T16:08:15Z",
+      "total_views": 5065,
+      "shorts_views": 4299,
+      "stream_views": 766,
       "likes": 166,
       "comments": 12,
       "subscribers": 63
