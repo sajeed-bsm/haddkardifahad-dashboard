@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 02:26 IST",
+  "generated_at": "2026-12-03 04:11 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -757,7 +757,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 69,
+      "views": 70,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-02T20:56:07Z",
+  "generated_at_iso": "2026-12-02T22:41:47Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2618,6 +2618,16 @@
       "ts_iso": "2026-12-02T20:56:07Z",
       "total_views": 5072,
       "shorts_views": 4305,
+      "stream_views": 767,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-03 04:00",
+      "ts_iso": "2026-12-02T22:41:47Z",
+      "total_views": 5073,
+      "shorts_views": 4306,
       "stream_views": 767,
       "likes": 166,
       "comments": 12,
