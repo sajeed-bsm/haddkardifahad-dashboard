@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 00:17 IST",
+  "generated_at": "2026-12-03 02:26 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -18,7 +18,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/Wy764YwWS4Q/hqdefault.jpg",
       "upload_date": "2026-11-18",
       "duration_sec": 11318,
-      "views": 189,
+      "views": 190,
       "likes": 17,
       "age_restricted": false,
       "work_dir": "s1 (early)",
@@ -984,7 +984,7 @@
       "yt_title": "Should I stoop low for views like other streamers? 😤 #GTA6 #gaming",
       "yt_duration": 42,
       "upload_date": "2026-11-30",
-      "views": 28,
+      "views": 31,
       "likes": 0,
       "comments": 0
     },
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-02T18:47:36Z",
+  "generated_at_iso": "2026-12-02T20:56:07Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2609,6 +2609,16 @@
       "total_views": 5068,
       "shorts_views": 4302,
       "stream_views": 766,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-03 02:00",
+      "ts_iso": "2026-12-02T20:56:07Z",
+      "total_views": 5072,
+      "shorts_views": 4305,
+      "stream_views": 767,
       "likes": 166,
       "comments": 12,
       "subscribers": 63
