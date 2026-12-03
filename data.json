@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 04:11 IST",
+  "generated_at": "2026-12-03 06:18 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -1871,7 +1871,7 @@
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
   },
-  "generated_at_iso": "2026-12-02T22:41:47Z",
+  "generated_at_iso": "2026-12-03T00:48:41Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2626,6 +2626,16 @@
     {
       "hour": "2026-12-03 04:00",
       "ts_iso": "2026-12-02T22:41:47Z",
+      "total_views": 5073,
+      "shorts_views": 4306,
+      "stream_views": 767,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-03 06:00",
+      "ts_iso": "2026-12-03T00:48:41Z",
       "total_views": 5073,
       "shorts_views": 4306,
       "stream_views": 767,
