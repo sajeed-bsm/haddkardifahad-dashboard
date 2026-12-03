@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 15:04 IST",
+  "generated_at": "2026-12-03 17:39 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -322,15 +322,15 @@
       "keys": [],
       "local_duration": 36.9,
       "size_mb": 36.3,
-      "uploaded": false,
-      "yt_id": null,
-      "yt_url": null,
-      "yt_title": null,
-      "yt_duration": null,
-      "upload_date": null,
-      "views": null,
-      "likes": null,
-      "comments": null
+      "uploaded": true,
+      "yt_id": "Xq86ME7_g30",
+      "yt_url": "https://www.youtube.com/shorts/Xq86ME7_g30",
+      "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
+      "yt_duration": 8,
+      "upload_date": "2026-12-03",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
     },
     {
       "file": "s2-06-victim-card.mp4",
@@ -1843,6 +1843,63 @@
       "likes": 2,
       "comments": 0,
       "comment_list": []
+    },
+    {
+      "file": "yt-7Qr2Z1cM_kU",
+      "stream": "s5",
+      "clip_num": "YT",
+      "headline": "Speed would be proud of this one 🐐 #GTA6 #ishowspeed",
+      "keys": [],
+      "local_duration": 23,
+      "size_mb": 0,
+      "uploaded": true,
+      "yt_id": "7Qr2Z1cM_kU",
+      "yt_url": "https://www.youtube.com/shorts/7Qr2Z1cM_kU",
+      "yt_title": "Speed would be proud of this one 🐐 #GTA6 #ishowspeed",
+      "yt_duration": 23,
+      "upload_date": "2026-12-03",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "comment_list": []
+    },
+    {
+      "file": "yt-6poszgtGcEI",
+      "stream": "s5",
+      "clip_num": "YT",
+      "headline": "Even GTA 6 can't make me forget my upbringing 🙏 #GTA6 #funny",
+      "keys": [],
+      "local_duration": 11,
+      "size_mb": 0,
+      "uploaded": true,
+      "yt_id": "6poszgtGcEI",
+      "yt_url": "https://www.youtube.com/shorts/6poszgtGcEI",
+      "yt_title": "Even GTA 6 can't make me forget my upbringing 🙏 #GTA6 #funny",
+      "yt_duration": 11,
+      "upload_date": "2026-12-03",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "comment_list": []
+    },
+    {
+      "file": "yt-aet-u1am69s",
+      "stream": "s5",
+      "clip_num": "YT",
+      "headline": "This one escalated way too fast 😭 #GTA6 #shorts",
+      "keys": [],
+      "local_duration": 15,
+      "size_mb": 0,
+      "uploaded": true,
+      "yt_id": "aet-u1am69s",
+      "yt_url": "https://www.youtube.com/shorts/aet-u1am69s",
+      "yt_title": "This one escalated way too fast 😭 #GTA6 #shorts",
+      "yt_duration": 15,
+      "upload_date": "2026-12-03",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "comment_list": []
     }
   ],
   "yt_to_local": {
@@ -1869,9 +1926,10 @@
     "T60-J0JpO5A": "s4-18-milking-views.mp4",
     "ng2xqIDZM7A": "s4-17-not-that-kind-of-channel.mp4",
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
-    "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4"
+    "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4",
+    "Xq86ME7_g30": "s2-05-chat-made-me-do-it.mp4"
   },
-  "generated_at_iso": "2026-12-03T09:34:37Z",
+  "generated_at_iso": "2026-12-03T12:09:10Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2668,6 +2726,16 @@
       "ts_iso": "2026-12-03T09:34:37Z",
       "total_views": 5075,
       "shorts_views": 4308,
+      "stream_views": 767,
+      "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-03 17:00",
+      "ts_iso": "2026-12-03T12:09:10Z",
+      "total_views": 5077,
+      "shorts_views": 4310,
       "stream_views": 767,
       "likes": 166,
       "comments": 12,
