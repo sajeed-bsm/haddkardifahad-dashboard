@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 17:39 IST",
+  "generated_at": "2026-12-03 20:46 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -94,7 +94,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/96uGlflcWRk/hqdefault.jpg",
       "upload_date": "2026-11-26",
       "duration_sec": 12542,
-      "views": 200,
+      "views": 201,
       "likes": 10,
       "age_restricted": false,
       "work_dir": "s5",
@@ -328,8 +328,8 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 0,
-      "likes": 0,
+      "views": 315,
+      "likes": 1,
       "comments": 0
     },
     {
@@ -1028,7 +1028,7 @@
       "yt_title": "\"Play blindfolded\"? Not that kind of channel 😂 #GTA6 #Shorts",
       "yt_duration": 11,
       "upload_date": "2026-11-30",
-      "views": 52,
+      "views": 53,
       "likes": 0,
       "comments": 0
     },
@@ -1049,7 +1049,7 @@
       "yt_title": "Objectifying Lucia just to milk views? 👀 #GTA6 #gamingmemes",
       "yt_duration": 10,
       "upload_date": "2026-11-30",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -1877,7 +1877,7 @@
       "yt_title": "Even GTA 6 can't make me forget my upbringing 🙏 #GTA6 #funny",
       "yt_duration": 11,
       "upload_date": "2026-12-03",
-      "views": 2,
+      "views": 15,
       "likes": 0,
       "comments": 0,
       "comment_list": []
@@ -1896,7 +1896,7 @@
       "yt_title": "This one escalated way too fast 😭 #GTA6 #shorts",
       "yt_duration": 15,
       "upload_date": "2026-12-03",
-      "views": 0,
+      "views": 30,
       "likes": 0,
       "comments": 0,
       "comment_list": []
@@ -1927,9 +1927,12 @@
     "ng2xqIDZM7A": "s4-17-not-that-kind-of-channel.mp4",
     "aQyV8UISZso": "s4-16-killed-lucia-lost-money.mp4",
     "Z8SjzvIRoTg": "s4-15-sympathy-views.mp4",
-    "Xq86ME7_g30": "s2-05-chat-made-me-do-it.mp4"
+    "Xq86ME7_g30": "s2-05-chat-made-me-do-it.mp4",
+    "7Qr2Z1cM_kU": "yt-7Qr2Z1cM_kU",
+    "6poszgtGcEI": "yt-6poszgtGcEI",
+    "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-03T12:09:10Z",
+  "generated_at_iso": "2026-12-03T15:16:59Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2738,6 +2741,16 @@
       "shorts_views": 4310,
       "stream_views": 767,
       "likes": 166,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-03 20:00",
+      "ts_iso": "2026-12-03T15:16:59Z",
+      "total_views": 5439,
+      "shorts_views": 4671,
+      "stream_views": 768,
+      "likes": 167,
       "comments": 12,
       "subscribers": 63
     }
