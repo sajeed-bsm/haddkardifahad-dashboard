@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 01:31 IST",
+  "generated_at": "2026-12-05 03:15 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -114,7 +114,7 @@
       "thumb_data_uri": "https://i.ytimg.com/vi/fyxBK3jVO_k/hqdefault.jpg",
       "upload_date": "2026-12-04",
       "duration_sec": 10506,
-      "views": 35,
+      "views": 40,
       "likes": 5,
       "comments": 0,
       "comment_list": [],
@@ -347,7 +347,7 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 456,
+      "views": 457,
       "likes": 2,
       "comments": 0
     },
@@ -776,7 +776,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 71,
+      "views": 70,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -1896,7 +1896,7 @@
       "yt_title": "Even GTA 6 can't make me forget my upbringing 🙏 #GTA6 #funny",
       "yt_duration": 11,
       "upload_date": "2026-12-03",
-      "views": 19,
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "comment_list": []
@@ -1951,7 +1951,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-04T20:01:25Z",
+  "generated_at_iso": "2026-12-04T21:45:30Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2959,6 +2959,16 @@
       "total_views": 5628,
       "shorts_views": 4825,
       "stream_views": 803,
+      "likes": 174,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-05 03:00",
+      "ts_iso": "2026-12-04T21:45:30Z",
+      "total_views": 5634,
+      "shorts_views": 4826,
+      "stream_views": 808,
       "likes": 174,
       "comments": 12,
       "subscribers": 63
