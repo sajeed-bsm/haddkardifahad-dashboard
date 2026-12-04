@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 05:05 IST",
+  "generated_at": "2026-12-04 07:28 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -328,7 +328,7 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 513,
+      "views": 514,
       "likes": 1,
       "comments": 0
     },
@@ -411,7 +411,7 @@
       "yt_title": "Streaming GTA 6 to exactly ONE viewer 😭 #GTA6 #shorts",
       "yt_duration": 45,
       "upload_date": "2026-11-26",
-      "views": 159,
+      "views": 158,
       "likes": 11,
       "comments": 8,
       "comment_list": [
@@ -1932,7 +1932,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-03T23:35:19Z",
+  "generated_at_iso": "2026-12-04T01:58:09Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2787,6 +2787,16 @@
     {
       "hour": "2026-12-04 05:00",
       "ts_iso": "2026-12-03T23:35:19Z",
+      "total_views": 5650,
+      "shorts_views": 4882,
+      "stream_views": 768,
+      "likes": 167,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-04 07:00",
+      "ts_iso": "2026-12-04T01:58:09Z",
       "total_views": 5650,
       "shorts_views": 4882,
       "stream_views": 768,
