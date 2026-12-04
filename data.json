@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 23:23 IST",
+  "generated_at": "2026-12-05 00:25 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -114,7 +114,7 @@
       "thumb_data_uri": "https://i.ytimg.com/vi/fyxBK3jVO_k/hqdefault.jpg",
       "upload_date": "2026-12-04",
       "duration_sec": 10506,
-      "views": 30,
+      "views": 35,
       "likes": 5,
       "comments": 0,
       "comment_list": [],
@@ -1951,7 +1951,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-04T17:53:14Z",
+  "generated_at_iso": "2026-12-04T18:55:16Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -2939,6 +2939,16 @@
       "total_views": 5621,
       "shorts_views": 4823,
       "stream_views": 798,
+      "likes": 174,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-05 00:00",
+      "ts_iso": "2026-12-04T18:55:16Z",
+      "total_views": 5626,
+      "shorts_views": 4823,
+      "stream_views": 803,
       "likes": 174,
       "comments": 12,
       "subscribers": 63
