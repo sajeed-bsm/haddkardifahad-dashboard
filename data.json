@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 01:18 IST",
+  "generated_at": "2026-12-06 02:12 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -347,7 +347,7 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 463,
+      "views": 461,
       "likes": 2,
       "comments": 0
     },
@@ -1068,7 +1068,7 @@
       "yt_title": "Objectifying Lucia just to milk views? 👀 #GTA6 #gamingmemes",
       "yt_duration": 10,
       "upload_date": "2026-11-30",
-      "views": 5,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -1897,7 +1897,7 @@
       "yt_duration": 11,
       "upload_date": "2026-12-03",
       "views": 23,
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "comment_list": []
     },
@@ -1951,7 +1951,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-05T19:48:02Z",
+  "generated_at_iso": "2026-12-05T20:42:14Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -3170,6 +3170,16 @@
       "shorts_views": 4846,
       "stream_views": 808,
       "likes": 174,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-06 02:00",
+      "ts_iso": "2026-12-05T20:42:14Z",
+      "total_views": 5651,
+      "shorts_views": 4843,
+      "stream_views": 808,
+      "likes": 175,
       "comments": 12,
       "subscribers": 63
     }
