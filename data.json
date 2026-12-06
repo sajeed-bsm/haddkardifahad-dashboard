@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 11:21 IST",
+  "generated_at": "2026-12-06 12:25 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -114,7 +114,7 @@
       "thumb_data_uri": "https://i.ytimg.com/vi/fyxBK3jVO_k/hqdefault.jpg",
       "upload_date": "2026-12-04",
       "duration_sec": 10506,
-      "views": 41,
+      "views": 42,
       "likes": 5,
       "comments": 0,
       "comment_list": [],
@@ -713,7 +713,7 @@
       "yt_title": "This truck absolutely bodied me 💀 #gta6 #fails #ps5",
       "yt_duration": 28,
       "upload_date": "2026-11-29",
-      "views": 715,
+      "views": 716,
       "likes": 5,
       "comments": 0
     },
@@ -1951,7 +1951,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-06T05:51:07Z",
+  "generated_at_iso": "2026-12-06T06:55:45Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -3259,6 +3259,16 @@
       "total_views": 5659,
       "shorts_views": 4850,
       "stream_views": 809,
+      "likes": 174,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-06 12:00",
+      "ts_iso": "2026-12-06T06:55:45Z",
+      "total_views": 5661,
+      "shorts_views": 4851,
+      "stream_views": 810,
       "likes": 174,
       "comments": 12,
       "subscribers": 63
