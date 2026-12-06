@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 13:42 IST",
+  "generated_at": "2026-12-06 15:15 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -1951,7 +1951,7 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-06T08:12:01Z",
+  "generated_at_iso": "2026-12-06T09:45:29Z",
   "history": [
     {
       "hour": "2026-11-28 12:00",
@@ -3276,6 +3276,16 @@
     {
       "hour": "2026-12-06 13:00",
       "ts_iso": "2026-12-06T08:12:01Z",
+      "total_views": 5661,
+      "shorts_views": 4851,
+      "stream_views": 810,
+      "likes": 174,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-06 15:00",
+      "ts_iso": "2026-12-06T09:45:29Z",
       "total_views": 5661,
       "shorts_views": 4851,
       "stream_views": 810,
