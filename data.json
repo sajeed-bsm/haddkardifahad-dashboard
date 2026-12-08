@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 16:29 IST",
+  "generated_at": "2026-12-08 17:29 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -776,7 +776,7 @@
       "yt_title": "The Dhoom tune hits different 🏍️🔥 #dhoom #gta6 #bollywood",
       "yt_duration": 15,
       "upload_date": "2026-11-29",
-      "views": 73,
+      "views": 72,
       "likes": 1,
       "comments": 1,
       "comment_list": [
@@ -1951,18 +1951,8 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-08T10:59:06Z",
+  "generated_at_iso": "2026-12-08T11:59:30Z",
   "history": [
-    {
-      "hour": "2026-11-28 19:00",
-      "ts_iso": "2026-11-28T13:56:16Z",
-      "total_views": 3656,
-      "shorts_views": 2902,
-      "stream_views": 754,
-      "likes": 141,
-      "comments": 11,
-      "subscribers": 60
-    },
     {
       "hour": "2026-11-28 20:00",
       "ts_iso": "2026-11-28T14:41:27Z",
@@ -3628,6 +3618,16 @@
       "ts_iso": "2026-12-08T10:59:06Z",
       "total_views": 5678,
       "shorts_views": 4860,
+      "stream_views": 818,
+      "likes": 176,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-08 17:00",
+      "ts_iso": "2026-12-08T11:59:30Z",
+      "total_views": 5677,
+      "shorts_views": 4859,
       "stream_views": 818,
       "likes": 176,
       "comments": 12,
