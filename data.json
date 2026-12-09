@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 16:16 IST",
+  "generated_at": "2026-12-09 17:56 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -120,6 +120,25 @@
       "comment_list": [],
       "age_restricted": false,
       "work_dir": "s6",
+      "cam_pos": "TBD"
+    },
+    {
+      "code": "s7",
+      "id": "2HLxQRaR5nI",
+      "label": "Stream 7",
+      "title": "🔴 GTA 6 | VICE CITY \"BEACHES\" | CHAPTER 3 KAB KHATAM HOGA| PS5",
+      "url": "https://www.youtube.com/live/2HLxQRaR5nI",
+      "thumb": "https://i.ytimg.com/vi/2HLxQRaR5nI/hqdefault.jpg",
+      "thumb_yt": "https://i.ytimg.com/vi/2HLxQRaR5nI/hqdefault.jpg",
+      "thumb_data_uri": "https://i.ytimg.com/vi/2HLxQRaR5nI/hqdefault.jpg",
+      "upload_date": "2026-12-09",
+      "duration_sec": 0,
+      "views": 20,
+      "likes": 5,
+      "comments": 0,
+      "comment_list": [],
+      "age_restricted": false,
+      "work_dir": "s7",
       "cam_pos": "TBD"
     }
   ],
@@ -1951,18 +1970,8 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-09T10:46:54Z",
+  "generated_at_iso": "2026-12-09T12:26:22Z",
   "history": [
-    {
-      "hour": "2026-11-29 15:00",
-      "ts_iso": "2026-11-29T09:45:37Z",
-      "total_views": 3659,
-      "shorts_views": 2905,
-      "stream_views": 754,
-      "likes": 143,
-      "comments": 11,
-      "subscribers": 60
-    },
     {
       "hour": "2026-11-29 16:00",
       "ts_iso": "2026-11-29T10:47:01Z",
@@ -3630,6 +3639,16 @@
       "shorts_views": 4860,
       "stream_views": 818,
       "likes": 176,
+      "comments": 12,
+      "subscribers": 63
+    },
+    {
+      "hour": "2026-12-09 17:00",
+      "ts_iso": "2026-12-09T12:26:22Z",
+      "total_views": 5698,
+      "shorts_views": 4860,
+      "stream_views": 838,
+      "likes": 181,
       "comments": 12,
       "subscribers": 63
     }
