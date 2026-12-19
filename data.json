@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19 23:55 IST",
+  "generated_at": "2026-12-20 00:57 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -385,7 +385,7 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 465,
+      "views": 466,
       "likes": 2,
       "comments": 0
     },
@@ -1085,7 +1085,7 @@
       "yt_title": "\"Play blindfolded\"? Not that kind of channel 😂 #GTA6 #Shorts",
       "yt_duration": 11,
       "upload_date": "2026-11-30",
-      "views": 53,
+      "views": 54,
       "likes": 0,
       "comments": 0
     },
@@ -1989,18 +1989,8 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-19T18:25:16Z",
+  "generated_at_iso": "2026-12-19T19:27:43Z",
   "history": [
-    {
-      "hour": "2026-12-09 17:00",
-      "ts_iso": "2026-12-09T12:26:22Z",
-      "total_views": 5698,
-      "shorts_views": 4860,
-      "stream_views": 838,
-      "likes": 181,
-      "comments": 12,
-      "subscribers": 63
-    },
     {
       "hour": "2026-12-09 20:00",
       "ts_iso": "2026-12-09T14:47:31Z",
@@ -3666,6 +3656,16 @@
       "ts_iso": "2026-12-19T18:25:16Z",
       "total_views": 5811,
       "shorts_views": 4881,
+      "stream_views": 930,
+      "likes": 191,
+      "comments": 12,
+      "subscribers": 66
+    },
+    {
+      "hour": "2026-12-20 00:00",
+      "ts_iso": "2026-12-19T19:27:43Z",
+      "total_views": 5813,
+      "shorts_views": 4883,
       "stream_views": 930,
       "likes": 191,
       "comments": 12,
