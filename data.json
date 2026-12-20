@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 20:58 IST",
+  "generated_at": "2026-12-20 22:15 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -888,7 +888,7 @@
       "yt_title": "Vicki is the new baddie, sorry Lucia 💅 #gta6 #lucia #vicky",
       "yt_duration": 7,
       "upload_date": "2026-11-29",
-      "views": 165,
+      "views": 166,
       "likes": 3,
       "comments": 0
     },
@@ -1989,18 +1989,8 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-20T15:28:14Z",
+  "generated_at_iso": "2026-12-20T16:45:44Z",
   "history": [
-    {
-      "hour": "2026-12-11 02:00",
-      "ts_iso": "2026-12-10T21:02:19Z",
-      "total_views": 5737,
-      "shorts_views": 4860,
-      "stream_views": 877,
-      "likes": 183,
-      "comments": 12,
-      "subscribers": 64
-    },
     {
       "hour": "2026-12-11 04:00",
       "ts_iso": "2026-12-10T23:04:46Z",
@@ -3666,6 +3656,16 @@
       "ts_iso": "2026-12-20T15:28:14Z",
       "total_views": 5816,
       "shorts_views": 4885,
+      "stream_views": 931,
+      "likes": 191,
+      "comments": 12,
+      "subscribers": 66
+    },
+    {
+      "hour": "2026-12-20 22:00",
+      "ts_iso": "2026-12-20T16:45:44Z",
+      "total_views": 5817,
+      "shorts_views": 4886,
       "stream_views": 931,
       "likes": 191,
       "comments": 12,
