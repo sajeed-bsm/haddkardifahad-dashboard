@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 13:56 IST",
+  "generated_at": "2026-12-22 21:58 IST",
   "channel": {
     "name": "HaddKardiFahad",
     "handle": "@HaddKardiFahad",
@@ -75,7 +75,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/lgUAn_R4M_M/hqdefault.jpg",
       "upload_date": "2026-11-25",
       "duration_sec": 10947,
-      "views": 78,
+      "views": 79,
       "likes": 7,
       "age_restricted": false,
       "work_dir": "s4",
@@ -94,7 +94,7 @@
       "thumb_yt": "https://i.ytimg.com/vi/96uGlflcWRk/hqdefault.jpg",
       "upload_date": "2026-11-26",
       "duration_sec": 12542,
-      "views": 202,
+      "views": 203,
       "likes": 11,
       "age_restricted": false,
       "work_dir": "s5",
@@ -385,7 +385,7 @@
       "yt_title": "Chat made me do it, I regret nothing 😏 #GTA6 #gaming",
       "yt_duration": 8,
       "upload_date": "2026-12-03",
-      "views": 466,
+      "views": 467,
       "likes": 2,
       "comments": 0
     },
@@ -1106,7 +1106,7 @@
       "yt_title": "Objectifying Lucia just to milk views? 👀 #GTA6 #gamingmemes",
       "yt_duration": 10,
       "upload_date": "2026-11-30",
-      "views": 8,
+      "views": 7,
       "likes": 0,
       "comments": 0
     },
@@ -1915,8 +1915,8 @@
       "yt_title": "Speed would be proud of this one 🐐 #GTA6 #ishowspeed",
       "yt_duration": 23,
       "upload_date": "2026-12-03",
-      "views": 2,
-      "likes": 0,
+      "views": 4,
+      "likes": 1,
       "comments": 0,
       "comment_list": []
     },
@@ -1934,7 +1934,7 @@
       "yt_title": "Even GTA 6 can't make me forget my upbringing 🙏 #GTA6 #funny",
       "yt_duration": 11,
       "upload_date": "2026-12-03",
-      "views": 24,
+      "views": 25,
       "likes": 0,
       "comments": 0,
       "comment_list": []
@@ -1953,7 +1953,7 @@
       "yt_title": "This one escalated way too fast 😭 #GTA6 #shorts",
       "yt_duration": 15,
       "upload_date": "2026-12-03",
-      "views": 48,
+      "views": 49,
       "likes": 2,
       "comments": 0,
       "comment_list": []
@@ -1989,18 +1989,8 @@
     "6poszgtGcEI": "yt-6poszgtGcEI",
     "aet-u1am69s": "yt-aet-u1am69s"
   },
-  "generated_at_iso": "2026-12-22T08:26:17Z",
+  "generated_at_iso": "2026-12-22T16:28:53Z",
   "history": [
-    {
-      "hour": "2026-12-13 00:00",
-      "ts_iso": "2026-12-12T19:02:21Z",
-      "total_views": 5739,
-      "shorts_views": 4860,
-      "stream_views": 879,
-      "likes": 183,
-      "comments": 12,
-      "subscribers": 64
-    },
     {
       "hour": "2026-12-13 02:00",
       "ts_iso": "2026-12-12T20:53:54Z",
@@ -3668,6 +3658,16 @@
       "shorts_views": 4892,
       "stream_views": 931,
       "likes": 191,
+      "comments": 12,
+      "subscribers": 66
+    },
+    {
+      "hour": "2026-12-22 21:00",
+      "ts_iso": "2026-12-22T16:28:53Z",
+      "total_views": 5829,
+      "shorts_views": 4896,
+      "stream_views": 933,
+      "likes": 192,
       "comments": 12,
       "subscribers": 66
     }
